@@ -1,0 +1,164 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RegistrationCategory {
+  STUDENT
+  SENIOR_STUDENT_MENTOR
+  GRADUATE
+  LECTURER
+  WOMEN_ENTREPRENEUR
+  UNIVERSITY_GENDER_AFFAIRS_OFFICER
+  NGO_PARTNER
+}
+
+enum UserStatus {
+  PENDING_EMAIL
+  PENDING_APPROVAL
+  ACTIVE
+  SUSPENDED
+}
+
+model User {
+  id                   String                   @id @default(uuid()) @db.Uuid
+  fullName             String                   @db.VarChar(160)
+  email                String                   @unique @db.VarChar(320)
+  phoneNumber          String                   @db.VarChar(32)
+  passwordHash         String                   @db.VarChar(255)
+  registrationCategory RegistrationCategory
+  status               UserStatus               @default(PENDING_EMAIL)
+  emailVerifiedAt      DateTime?
+  universityId         String                   @db.Uuid
+  departmentId         String                   @db.Uuid
+  university           University               @relation(fields: [universityId], references: [id], onDelete: Restrict)
+  department           Department               @relation(fields: [departmentId], references: [id], onDelete: Restrict)
+  roles                UserRole[]
+  sessions             AuthSession[]
+  verificationTokens   EmailVerificationToken[]
+  passwordResetTokens  PasswordResetToken[]
+  auditEvents          AuditLog[]               @relation("AuditActor")
+  createdAt            DateTime                 @default(now())
+  updatedAt            DateTime                 @updatedAt
+
+  @@index([status, createdAt])
+  @@index([universityId, departmentId])
+}
+
+model Role {
+  id          String           @id @default(uuid()) @db.Uuid
+  code        String           @unique @db.VarChar(64)
+  displayName String           @db.VarChar(120)
+  permissions RolePermission[]
+  users       UserRole[]
+  createdAt   DateTime         @default(now())
+}
+
+model Permission {
+  id          String           @id @default(uuid()) @db.Uuid
+  code        String           @unique @db.VarChar(120)
+  description String           @db.VarChar(240)
+  roles       RolePermission[]
+  createdAt   DateTime         @default(now())
+}
+
+model UserRole {
+  userId     String   @db.Uuid
+  roleId     String   @db.Uuid
+  assignedAt DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       Role     @relation(fields: [roleId], references: [id], onDelete: Restrict)
+
+  @@id([userId, roleId])
+  @@index([roleId, assignedAt])
+}
+
+model RolePermission {
+  roleId       String     @db.Uuid
+  permissionId String     @db.Uuid
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+model University {
+  id             String       @id @default(uuid()) @db.Uuid
+  name           String       @db.VarChar(200)
+  normalizedName String       @unique @db.VarChar(200)
+  verifiedAt     DateTime?
+  departments    Department[]
+  users          User[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model Department {
+  id             String     @id @default(uuid()) @db.Uuid
+  universityId   String     @db.Uuid
+  name           String     @db.VarChar(160)
+  normalizedName String     @db.VarChar(160)
+  university     University @relation(fields: [universityId], references: [id], onDelete: Cascade)
+  users          User[]
+  createdAt      DateTime   @default(now())
+
+  @@unique([universityId, normalizedName])
+  @@index([universityId, name])
+}
+
+model AuthSession {
+  id         String    @id @default(uuid()) @db.Uuid
+  tokenHash  String    @unique @db.VarChar(64)
+  userId     String    @db.Uuid
+  userAgent  String?   @db.VarChar(256)
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  lastUsedAt DateTime  @default(now())
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+  @@index([expiresAt, revokedAt])
+}
+
+model EmailVerificationToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  tokenHash  String    @unique @db.VarChar(64)
+  userId     String    @db.Uuid
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model PasswordResetToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  tokenHash  String    @unique @db.VarChar(64)
+  userId     String    @db.Uuid
+  expiresAt  DateTime
+  consumedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, expiresAt])
+}
+
+model AuditLog {
+  id           String   @id @default(uuid()) @db.Uuid
+  actorId      String?  @db.Uuid
+  eventCode    String   @db.VarChar(100)
+  resourceType String?  @db.VarChar(100)
+  resourceId   String?  @db.VarChar(100)
+  createdAt    DateTime @default(now())
+  actor        User?    @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([actorId, createdAt])
+  @@index([eventCode, createdAt])
+}

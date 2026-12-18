@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" role="img" aria-labelledby="title">
+  <title id="title">SAFEHER dashboard logo</title>
+  <g transform="translate(2 2) scale(.56)">
+    <path d="M60 5 106 22v35c0 27-16 46-46 58C30 103 14 84 14 57V22L60 5Z" fill="#3B0878"/>
+    <path d="M60 13 98 27v30c0 22-13 38-38 49-25-11-38-27-38-49V27l38-14Z" fill="#FFF8F3"/>
+    <path d="M35 88c-7-7-9-17-6-27-6-3-7-10-3-15 2-3 6-4 10-5 2-13 12-22 25-22 15 0 25 10 27 23 1 8-2 14-7 19 5 5 9 8 15 10-4 4-9 6-15 7 3 4 2 8-3 10-2 7-8 12-18 14l-2 8-16-5 1-9c-3-2-6-5-8-8Z" fill="#25064F"/>
+    <path d="M48 37c8-6 20-5 27 1 6 5 7 13 4 19 4 3 8 5 13 7-4 3-9 5-14 5 3 3 1 6-3 8-2 7-8 11-16 11-10 0-17-7-18-17l-1-19c1-7 3-12 8-15Z" fill="#F8DDE6"/>
+    <path d="M29 30 60 17l31 13-31 13-31-13Z" fill="#C69A48"/>
+    <path d="M39 35v8c12 7 30 7 42 0v-8L60 44 39 35Z" fill="#C69A48"/>
+    <path d="M91 30v16" fill="none" stroke="#C69A48" stroke-linecap="round" stroke-width="2.5"/>
+    <circle cx="91" cy="48" r="2.5" fill="#E60073"/>
+    <path d="M80 79v-5a8 8 0 0 1 16 0v5" fill="none" stroke="#3B0878" stroke-linecap="round" stroke-width="3"/>
+    <rect x="77" y="77" width="22" height="19" rx="4" fill="#E60073"/>
+    <circle cx="88" cy="85" r="2" fill="#FFF8F3"/>
+    <path d="M88 87v3" stroke="#FFF8F3" stroke-linecap="round" stroke-width="2"/>
+  </g>
+  <text x="79" y="46" fill="#3B0878" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" letter-spacing="1">SAFEHER</text>
+</svg>

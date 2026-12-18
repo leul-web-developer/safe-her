@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FFF8F0">
+    <meta name="description" content="SAFEHER connects women and young people in Ethiopia with learning, opportunities, community and support.">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <title>SAFEHER — Together We Rise. Together We Lead. Together We Are Safe.</title>
+    <script>
+      try {
+        const savedPreference = localStorage.getItem("safeher-theme");
+        const preference = ["system", "light", "dark"].includes(savedPreference) ? savedPreference : "system";
+        const systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = preference === "dark" || (preference === "system" && systemPrefersDark) ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#17121F" : "#FFF8F0";
+        const savedLanguage = localStorage.getItem("safeher-language");
+        const language = savedLanguage && savedLanguage.toLowerCase().split("-")[0];
+        const supportedLanguages = ["en", "am", "om", "ti", "so", "aa"];
+        document.documentElement.lang = supportedLanguages.includes(language) ? language : "en";
+      } catch {
+        document.documentElement.dataset.theme = "light";
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
